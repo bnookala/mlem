@@ -56,6 +56,9 @@ MCP server at `/mcp`.
   and `static/board-dev/` ("On tldraw's whiteboard" below).
 - `mlem/`: mlem, the voice helper that runs in the menu bar of the owner's Mac (its own README says how). It is not
   part of the app's package: `install.sh` sets it up on the Mac from a setup command the page makes.
+- `screenshots/`: pictures of the page for the published guide (the template's README), taken from a throwaway copy
+  of the app filled with made-up projects (never the owner's own list), with Claude switched off and tldraw's board off,
+  as a new copy starts.
 
 ## Projects
 

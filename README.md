@@ -21,6 +21,28 @@ lists, sticky notes and drawings stay in one place that is yours.
 
 mlem's own code is MIT. Its whiteboard is built on tldraw, which has its own licence: see [Licence](#licence).
 
+## What it looks like
+
+These pictures use made-up projects.
+
+**Your projects.** Each project has its own tasks, lists and sticky notes, and its own say on what agents may do there.
+Click the chip beside the title to switch projects or make a new one.
+
+![The Projects window: home, Kitchen redo, Lisbon trip, Work and Book club, each with its own colour and icon](system/apps/todo/screenshots/projects.png)
+
+**A project's tasks.** What waits on you comes first, then what agents are working on, then what is coming up. Each
+task shows its labels, its date, and the tasks it waits on.
+
+![The Kitchen redo project: a task waiting on you, one an agent is working on, and tasks that wait on others](system/apps/todo/screenshots/project-tasks.png)
+
+**An agent asking you something.** The agent posts what it found and asks on the task. Answer there, and it carries on.
+
+![An agent's question on a task: two electricians, which one to book, with a box to answer](system/apps/todo/screenshots/agent-question.png)
+
+**The project's sticky notes.** Notes never land on top of each other.
+
+![The Kitchen redo project's sticky notes board, six notes in different colours](system/apps/todo/screenshots/stickies.png)
+
 ## How to use it
 
 ### Install it
