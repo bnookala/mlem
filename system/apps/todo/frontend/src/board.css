@@ -1,0 +1,1184 @@
+/* mlem's sticky notes on tldraw's board: mlem's own note colours (the workspace's theme), tldraw's handwriting. */
+
+.mlem-tldraw {
+  position: absolute;
+  inset: 0;
+}
+
+.mlem-tldraw .tl-container {
+  --tl-color-background: var(--bg);
+}
+
+.mlem-note {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 12px 12px 8px;
+  background: var(--sticky-bg);
+  color: var(--sticky-ink);
+  border-radius: 2px;
+  box-shadow: var(--sticky-shadow);
+  pointer-events: all;
+  overflow: hidden;
+}
+
+.mlem-note.editing {
+  outline: 2px solid var(--sticky-line);
+  outline-offset: 1px;
+}
+
+.mlem-note-text,
+.mlem-note-box {
+  flex: 1;
+  min-height: 0;
+  /* mlem's handwriting (its page's stylesheet), the same on mlem's own board; small enough that a note Claude
+     shortened to fit (about 140 characters) does. */
+  font-family: var(--sticky-font, var(--tl-font-draw));
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mlem-note-text {
+  overflow: hidden;
+}
+
+.mlem-note.long .mlem-note-text {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+
+.mlem-note-box {
+  width: 100%;
+  resize: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  outline: none;
+  pointer-events: all;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.mlem-note-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  min-height: 22px;
+  font-family: var(--tl-font-sans);
+  font-size: 11px;
+}
+
+.mlem-note-meta {
+  flex: 1;
+  min-width: 0;
+  color: var(--sticky-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mlem-note-link {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.mlem-note-act {
+  flex: none;
+  border: 0;
+  background: var(--sticky-chip);
+  color: var(--sticky-ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.mlem-note-act:hover {
+  background: color-mix(in srgb, var(--sticky-ink) 16%, transparent);
+}
+
+.mlem-note-act:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* A note's colour: a dot of every colour at the end of its foot (shown on a hover, or once the note is selected), which
+   opens the palette in the foot's place. The colours themselves (--note-*) are the page's, the same on Stickies. */
+.mlem-swatch {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1.5px solid var(--sticky-line);
+  border-radius: 50%;
+  background: var(--sticky-bg);
+  color: inherit;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.mlem-swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 1.5px var(--sticky-bg), 0 0 0 3px currentColor;
+}
+
+.mlem-note-color {
+  opacity: 0;
+  width: 16px;
+  height: 16px;
+  border-color: color-mix(in srgb, var(--sticky-ink) 30%, transparent);
+  background: var(--note-rainbow);
+}
+
+.mlem-note:hover .mlem-note-color,
+.mlem-note.selected .mlem-note-color {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .mlem-note-color {
+    opacity: 0.8;
+  }
+}
+
+/* Eight dots and the gaps between them fit inside the note's padding, centred (the foot's own gap would not fit). */
+.mlem-note-palette {
+  justify-content: center;
+  gap: 4px;
+}
+
+/* In the style panel: the swatches drawn on the panel, each ringed in the panel's ink when it is the one shown. */
+.mlem-style-palette {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+  gap: 6px 0;
+  padding: 8px 4px;
+  color: var(--tl-color-text-1);
+}
+
+.mlem-style-palette .mlem-swatch {
+  width: 22px;
+  height: 22px;
+}
+
+.mlem-style-palette .mlem-swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--tl-color-panel), 0 0 0 3.5px currentColor;
+}
+
+/* The palette always open on the board's left edge: bigger dots, on one of tldraw's panels. */
+.mlem-left-palette {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 999px;
+  background: var(--tl-color-panel);
+  box-shadow: var(--tl-shadow-2);
+  color: var(--tl-color-text-1);
+  pointer-events: all;
+}
+
+.mlem-left-palette .mlem-swatch {
+  width: 26px;
+  height: 26px;
+  border-width: 2px;
+}
+
+.mlem-left-palette .mlem-swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--tl-color-panel), 0 0 0 4px currentColor;
+}
+
+@media (max-width: 720px) {
+  .mlem-left-palette {
+    left: 8px;
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .mlem-left-palette .mlem-swatch {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-height: 480px) {
+  .mlem-left-palette {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .mlem-left-palette .mlem-swatch {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.mlem-swatch:focus-visible {
+  box-shadow: 0 0 0 2px var(--tl-color-panel, var(--sticky-bg)), 0 0 0 3.5px var(--tl-color-selected, currentColor);
+}
+
+.mlem-landing {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px dashed var(--sticky-line);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* The dependency graph: each task, list and list item a card in its colour with its symbol. */
+.mlem-node,
+.mlem-list-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.mlem-node {
+  padding: 8px 12px;
+  background: var(--sticky-bg);
+  color: var(--sticky-ink);
+  border: 1.5px solid var(--sticky-line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  pointer-events: all;
+  font-family: var(--font, system-ui, sans-serif);
+}
+
+.mlem-node.kind-item {
+  border-style: solid;
+  border-width: 1px;
+}
+
+.mlem-node.status-done,
+.mlem-list.status-done > .mlem-list-head {
+  opacity: 0.55;
+}
+
+.mlem-node.status-done .mlem-node-title {
+  text-decoration: line-through;
+}
+
+.mlem-symbol {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: var(--sticky-line);
+}
+
+.mlem-node-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.mlem-node-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mlem-node-meta {
+  font-size: 11.5px;
+  color: var(--sticky-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mlem-list {
+  box-sizing: border-box;
+  border: 1.5px dashed var(--sticky-line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--sticky-bg) 45%, transparent);
+  color: var(--sticky-ink);
+  pointer-events: all;
+  font-family: var(--font, system-ui, sans-serif);
+}
+
+.mlem-list-head {
+  height: 52px;
+  padding: 8px 14px;
+}
+
+.mlem-list-head .mlem-symbol {
+  width: 18px;
+  height: 18px;
+}
+
+.mlem-node.kind-list {
+  border-width: 2.5px;
+  border-style: double;
+  border-width: 4px;
+}
+
+.mlem-node-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.mlem-line {
+  overflow: visible;
+}
+
+.mlem-line-path {
+  fill: none;
+  stroke: var(--ink, #3a3530);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.mlem-line-head {
+  fill: var(--ink, #3a3530);
+}
+
+.mlem-line.line-met .mlem-line-path {
+  stroke: var(--muted, #8a8178);
+  stroke-dasharray: 6 4;
+}
+
+.mlem-line.line-met .mlem-line-head {
+  fill: var(--muted, #8a8178);
+}
+
+.mlem-line.line-part .mlem-line-path {
+  stroke: var(--sticky-line);
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  stroke-width: 2.2;
+}
+
+.mlem-line.line-part .mlem-line-head {
+  fill: var(--sticky-line);
+}
+
+.mlem-node {
+  position: relative;
+}
+
+.mlem-node-fold {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--sticky-line);
+  border-radius: 999px;
+  background: var(--panel, #fff);
+  color: var(--sticky-ink);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: all;
+  white-space: nowrap;
+}
+
+.mlem-node.kind-list .mlem-node-title {
+  padding-right: 66px;
+}
+
+.mlem-node-fold:hover:not(:disabled) {
+  background: var(--sticky-bg);
+}
+
+.mlem-node-fold:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.mlem-line.line-loop .mlem-line-path {
+  stroke: var(--danger, #c0392b);
+  stroke-width: 1.9;
+}
+
+.mlem-line.line-loop .mlem-line-head {
+  fill: var(--danger, #c0392b);
+}
+
+.mlem-node.in-circle {
+  border-color: var(--danger, #c0392b);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--danger, #c0392b) 30%, transparent);
+}
+
+.mlem-node.outside {
+  border-style: dashed;
+  opacity: 0.75;
+}
+
+/* Tasks made from what is on the board: a chartreuse badge with the task's code at the top right of what each was made
+   from (muted once the task is done), the selection's "Make a task" button, and the box a task is made in. Drawn over
+   the board in screen pixels, so they keep their size as the board zooms. */
+.mlem-task-badges {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  /* Just above the top right corner, clear of what is drawn inside. */
+  transform: translate(-100%, calc(-100% - 4px));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mlem-task-count::after {
+  content: "";
+  display: inline-block;
+  margin-left: 5px;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  border-bottom: 0;
+  vertical-align: 1px;
+}
+
+.mlem-task-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 280px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px;
+  background: var(--tl-color-panel);
+  border-radius: 10px;
+  box-shadow: var(--tl-shadow-2);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.mlem-task-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  border: 0;
+  background: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  text-align: left;
+  font-family: var(--tl-font-sans);
+  font-size: 12px;
+  color: var(--tl-color-text);
+  cursor: pointer;
+}
+
+.mlem-task-row:hover {
+  background: var(--tl-color-muted-2);
+}
+
+.mlem-task-row b {
+  flex: none;
+  font-size: 11px;
+  color: #6b6a07;
+}
+
+.mlem-task-row[data-done] span {
+  text-decoration: line-through;
+  color: var(--tl-color-text-3);
+}
+
+.mlem-task-badge {
+  border: 0;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: #cecd0c;
+  color: #0b292b;
+  font-family: var(--tl-font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 16px;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.mlem-task-badge:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.18), 0 0 0 2px rgb(11 41 43 / 0.25);
+}
+
+.mlem-task-badge[data-done] {
+  background: color-mix(in srgb, #cecd0c 35%, var(--tl-color-panel));
+  color: color-mix(in srgb, #0b292b 55%, var(--tl-color-panel));
+  text-decoration: line-through;
+  box-shadow: none;
+}
+
+.mlem-selection-bar {
+  position: absolute;
+  transform: translate(-50%, 0);
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--tl-color-panel);
+  box-shadow: var(--tl-shadow-2);
+  pointer-events: all;
+  z-index: 3;
+}
+
+.mlem-selection-bar[data-above] {
+  transform: translate(-50%, -100%);
+}
+
+.mlem-selection-bar button {
+  border: 0;
+  background: none;
+  color: var(--tl-color-text-1);
+  font-family: var(--tl-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.mlem-selection-bar button:hover {
+  background: var(--tl-color-muted-2);
+}
+
+.mlem-task-box {
+  position: absolute;
+  transform: translate(-50%, 0);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--tl-color-panel);
+  color: var(--tl-color-text-1);
+  box-shadow: var(--tl-shadow-3);
+  font-family: var(--tl-font-sans);
+  font-size: 13px;
+  pointer-events: all;
+  z-index: 4;
+}
+
+.mlem-task-box-head {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tl-color-text-3);
+}
+
+.mlem-task-box input[type="text"],
+.mlem-task-box select {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--tl-color-muted-2);
+  border-radius: 7px;
+  padding: 6px 8px;
+  background: var(--tl-color-background);
+  color: inherit;
+  font: inherit;
+}
+
+.mlem-task-box input[type="text"]:focus,
+.mlem-task-box select:focus {
+  outline: 2px solid var(--tl-color-selected);
+  outline-offset: -1px;
+}
+
+.mlem-task-box-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--tl-color-text-3);
+}
+
+.mlem-task-box-problem {
+  font-size: 12px;
+  color: var(--tl-color-danger);
+}
+
+.mlem-task-box-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.mlem-task-box-actions button {
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mlem-task-box-cancel {
+  background: none;
+  color: var(--tl-color-text-1);
+}
+
+.mlem-task-box-cancel:hover {
+  background: var(--tl-color-muted-2);
+}
+
+.mlem-task-box-add {
+  background: #0b292b;
+  color: #ffffff;
+}
+
+.mlem-task-box-add:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* The embedded whiteboard's page: the board and nothing else. */
+body.mlem-embed {
+  display: block;
+  overflow: hidden;
+}
+
+.mlem-embed-board {
+  position: fixed;
+  inset: 0;
+}
+
+.mlem-embed-problem {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.mlem-embed-toast {
+  z-index: 400;
+}
+
+.mlem-embed-window {
+  z-index: 401;
+}
+
+/* Concepts: shapes put together under a name with a note. A concept is a name for part of the drawing, not something
+   drawn, so nothing outlines it: its name shows on a small label above it while it is open (under the pointer,
+   selected, or with Show names on), and its note opens above the label while the pointer is on the label. The Pieces
+   button at the top lists them under their pieces. Placed over the board in screen pixels. */
+.mlem-group-outline {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* The piece or concept whose row in the Pieces list is under the pointer. */
+.mlem-pointed-at {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #7c5cc4;
+  border-radius: 6px;
+  background: color-mix(in srgb, #7c5cc4 9%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, #7c5cc4 14%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mlem-pointed-at[data-hidden] {
+  border-style: dashed;
+  background: color-mix(in srgb, #7c5cc4 5%, transparent);
+  box-shadow: none;
+}
+
+.mlem-group-label {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  pointer-events: all;
+}
+
+.mlem-group-tag {
+  border: 0;
+  border-radius: 5px;
+  padding: 1px 7px;
+  background: color-mix(in srgb, #7c5cc4 16%, var(--tl-color-panel));
+  color: #5b3fa8;
+  font-family: var(--tl-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mlem-group-tag:hover {
+  background: #7c5cc4;
+  color: #fff;
+}
+
+/* A concept with a note says so with a dot on its label; the note opens with the pointer on the label. */
+.mlem-group-tag.has-note::after {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+  vertical-align: 2px;
+}
+
+.mlem-group-note {
+  width: max-content;
+  max-width: 260px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, #7c5cc4 35%, transparent);
+  border-radius: 8px;
+  padding: 5px 8px;
+  background: color-mix(in srgb, #7c5cc4 8%, var(--tl-color-panel));
+  box-shadow: var(--tl-shadow-2);
+  color: var(--tl-color-text-1);
+  font-family: var(--tl-font-sans);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.mlem-selection-bar button.mlem-selection-group {
+  color: #6a4bb3;
+}
+
+.mlem-group-box textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--tl-color-muted-2);
+  border-radius: 7px;
+  padding: 6px 8px;
+  background: var(--tl-color-background);
+  color: inherit;
+  font: inherit;
+}
+
+.mlem-group-box textarea:focus {
+  outline: 2px solid var(--tl-color-selected);
+  outline-offset: -1px;
+}
+
+.mlem-group-remove {
+  margin-right: auto;
+  color: var(--tl-color-danger) !important;
+}
+
+/* On a page that keeps the Pieces list itself (etch's), the board's own Pieces button is not shown. */
+body.mlem-embedded .mlem-groups {
+  display: none;
+}
+
+.mlem-groups {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: all;
+  font-family: var(--tl-font-sans);
+}
+
+.mlem-groups-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 9px;
+  padding: 5px 10px;
+  background: var(--tl-color-panel);
+  color: var(--tl-color-text-1);
+  box-shadow: var(--tl-shadow-2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mlem-groups-button svg {
+  width: 14px;
+  height: 14px;
+  fill: #7c5cc4;
+}
+
+.mlem-groups-button[data-hidden-layer] svg {
+  fill: var(--tl-color-text-3);
+}
+
+.mlem-groups-button:hover,
+.mlem-groups-button[aria-expanded="true"] {
+  background: var(--tl-color-muted-2);
+}
+
+.mlem-groups-count {
+  min-width: 16px;
+  border-radius: 999px;
+  padding: 0 5px;
+  background: color-mix(in srgb, #7c5cc4 16%, transparent);
+  color: #5b3fa3;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.mlem-groups-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  max-height: 60vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--tl-color-panel);
+  color: var(--tl-color-text-1);
+  box-shadow: var(--tl-shadow-3);
+  font-size: 13px;
+}
+
+.mlem-groups-shown {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 8px;
+  border-bottom: 1px solid var(--tl-color-muted-2);
+  font-size: 12px;
+  color: var(--tl-color-text-3);
+}
+
+.mlem-groups-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.mlem-groups-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.mlem-groups-item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mlem-groups-item:hover {
+  background: var(--tl-color-muted-2);
+}
+
+.mlem-groups-name {
+  font-weight: 600;
+}
+
+.mlem-groups-item-note {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--tl-color-text-3);
+}
+
+.mlem-groups-edit {
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: none;
+  color: var(--tl-color-text-3);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mlem-groups-edit:hover {
+  background: var(--tl-color-muted-2);
+  color: var(--tl-color-text-1);
+}
+
+.mlem-groups-empty {
+  padding: 10px 6px 4px;
+  font-size: 12px;
+  color: var(--tl-color-text-3);
+}
+
+/* The Pieces list: the search box, then each piece's row (its fold arrow, eye, name, Only, plus and link), its concepts
+   under it (each with its eye, plus, link and Edit), and Loose last. */
+.mlem-groups-panel:has(.mlem-pieces-head) {
+  width: 340px;
+}
+
+.mlem-pieces-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--tl-color-muted-2);
+}
+
+.mlem-pieces-head .mlem-groups-shown {
+  border-bottom: 0;
+}
+
+.mlem-groups-list li.mlem-pieces-piece {
+  display: block;
+  padding: 2px 0;
+}
+
+.mlem-pieces-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.mlem-pieces-piece[data-hidden] .mlem-groups-name {
+  color: var(--tl-color-text-3);
+  font-weight: 400;
+}
+
+.mlem-pieces-eye {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+  background: none;
+  color: var(--tl-color-text-1);
+  cursor: pointer;
+}
+
+.mlem-pieces-eye svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.mlem-pieces-eye[aria-pressed="false"] {
+  color: var(--tl-color-text-3);
+}
+
+.mlem-pieces-eye:hover {
+  background: var(--tl-color-muted-2);
+}
+
+.mlem-pieces-concepts {
+  list-style: none;
+  margin: 0 0 0 32px;
+  padding: 0 0 0 6px;
+  border-left: 1px solid var(--tl-color-muted-2);
+}
+
+.mlem-pieces-concepts .mlem-groups-name {
+  font-weight: 500;
+}
+
+.mlem-pieces-concept[data-hidden] .mlem-groups-name,
+.mlem-pieces-concept[data-hidden] .mlem-groups-item-note {
+  color: var(--tl-color-text-3);
+  font-weight: 400;
+}
+
+.mlem-pieces-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--tl-color-muted-2);
+  color: var(--tl-color-text-3);
+}
+
+.mlem-pieces-search svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.mlem-pieces-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 7px 0;
+  background: none;
+  color: var(--tl-color-text-1);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  appearance: none;
+}
+
+.mlem-pieces-search:focus-within {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, #7c5cc4 55%, transparent);
+}
+
+.mlem-pieces-fold {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 28px;
+  border: 0;
+  border-radius: 5px;
+  padding: 0;
+  background: none;
+  color: var(--tl-color-text-3);
+  cursor: pointer;
+}
+
+.mlem-pieces-fold:disabled {
+  cursor: default;
+}
+
+.mlem-pieces-fold svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 120ms ease;
+}
+
+.mlem-pieces-fold[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.mlem-pieces-fold:not(:disabled):hover {
+  background: var(--tl-color-muted-2);
+  color: var(--tl-color-text-1);
+}
+
+.mlem-pieces-folded-count {
+  margin-left: 6px;
+  border-radius: 999px;
+  padding: 0 6px;
+  background: var(--tl-color-muted-2);
+  color: var(--tl-color-text-3);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+}
+
+.mlem-pieces-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+  background: none;
+  color: var(--tl-color-text-3);
+  cursor: pointer;
+}
+
+.mlem-pieces-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mlem-pieces-icon:hover {
+  background: var(--tl-color-muted-2);
+  color: var(--tl-color-text-1);
+}
+
+.mlem-pieces-mention,
+.mlem-pieces-mention:hover {
+  color: var(--tl-color-primary);
+}
+
+.mlem-pieces-link[data-copied] {
+  color: #2f9e44;
+}
+
+/* A concept's eye and buttons line up with the top of its name. */
+.mlem-pieces-concept .mlem-pieces-eye,
+.mlem-pieces-concept .mlem-pieces-icon,
+.mlem-pieces-concept .mlem-groups-edit {
+  margin-top: 2px;
+}
+
+.mlem-pieces-concept .mlem-pieces-eye {
+  width: 24px;
+}
+
+.mlem-pieces-concept .mlem-pieces-eye svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mlem-pieces-loose {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tl-color-text-3);
+}
+
+/* Focus mode (asked for by the page framing the board): tldraw's menus, style panel (unless something is selected),
+   zoom and helper buttons, and the note palette step aside; the toolbar and what is drawn stay. */
+body.mlem-focus .tlui-menu-zone,
+body.mlem-focus .tlui-navigation-panel,
+body.mlem-focus .tlui-helper-buttons,
+body.mlem-focus .tlui-debug-panel,
+body.mlem-focus .tlui-minimap,
+body.mlem-focus .mlem-left-palette,
+body.mlem-focus:not(.mlem-has-selection) .tlui-style-panel__wrapper {
+  display: none !important;
+}
+
+body.mlem-focus .mlem-groups-button {
+  box-shadow: none;
+  background: transparent;
+  opacity: 0.75;
+}

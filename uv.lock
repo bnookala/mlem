@@ -51,6 +51,7 @@ members = [
     "launch-custom-agent-skill",
     "launch-task-skill",
     "migrate-workspace-skill",
+    "mlem-tasks-skill",
     "mngr-cli-contract",
     "notify-user-skill",
     "oom-priority",
@@ -2558,6 +2559,21 @@ dependencies = [
 requires-dist = [
     { name = "agents-shared", editable = ".agents/shared/scripts" },
     { name = "update-self-skill", editable = ".agents/skills/update-self/python" },
+]
+
+[[package]]
+name = "mlem-tasks-skill"
+version = "0.1.0"
+source = { editable = ".agents/skills/mlem-tasks/python" }
+dependencies = [
+    { name = "imbue-common" },
+    { name = "routines" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "imbue-common", git = "https://github.com/imbue-ai/mngr?subdirectory=libs%2Fimbue_common&rev=1a3f05d2077631ad0b43e1be3cec50fc5dc37749" },
+    { name = "routines", editable = "system/libs/routines" },
 ]
 
 [[package]]

@@ -1,0 +1,10 @@
+{
+  "todo_origin": "https://<the To-do app's address>",
+  "auth_origin": "https://<the workspace's sign-in address>",
+  "hotkey": "control+option+v",
+  "speech_model": "mlx-community/whisper-large-v3-turbo",
+  "language": null,
+  "stop_after_silence_seconds": 3.5,
+  "longest_recording_seconds": 300,
+  "start_at_login": true
+}

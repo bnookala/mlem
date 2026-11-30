@@ -1,0 +1,6 @@
+title = "Work the mlem list"
+what = "Starts within seconds of a new task or your reply on mlem, and checks every 15 minutes as a backup; does the simple tasks on Sonnet and hands complex ones to Opus."
+every = "15m"
+command = ["uv", "run", "--no-sync", ".agents/skills/mlem-tasks/python/mlem_tasks_skill/check_and_wake.py"]
+app = "todo"
+timeout = "2h"

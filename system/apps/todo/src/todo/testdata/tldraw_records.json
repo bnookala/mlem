@@ -1,0 +1,298 @@
+{
+ "about": "Records tldraw 5.6.0 itself wrote on mlem's whiteboard (one of each kind an agent draws, an arrow tied to two notes, and a line), taken from the real board with editor.createShape and createBindings. The picture (an image shape and its asset) was put on the real board with editor.putExternalContent, a PNG file dropped as tldraw takes one (its data URL cut short here).",
+ "tldraw": "5.6.0",
+ "records": [
+  {
+   "x": 50,
+   "y": 700,
+   "rotation": 0,
+   "isLocked": false,
+   "opacity": 1,
+   "meta": {},
+   "id": "shape:t-line",
+   "type": "line",
+   "parentId": "page:page",
+   "index": "a9gcU",
+   "props": {
+    "dash": "draw",
+    "size": "m",
+    "color": "black",
+    "spline": "line",
+    "points": {
+     "a1": {
+      "id": "a1",
+      "index": "a1",
+      "x": 0,
+      "y": 0
+     },
+     "a2Qb6": {
+      "id": "a2Qb6",
+      "index": "a2Qb6",
+      "x": 0.1,
+      "y": 0.1
+     }
+    },
+    "scale": 1
+   },
+   "typeName": "shape"
+  },
+  {
+   "meta": {},
+   "id": "binding:y9tehUF9EzFlTtNzT2hyd",
+   "type": "arrow",
+   "fromId": "shape:t-arrow",
+   "toId": "shape:note-2",
+   "props": {
+    "isPrecise": false,
+    "isExact": false,
+    "normalizedAnchor": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "snap": "none",
+    "terminal": "end"
+   },
+   "typeName": "binding"
+  },
+  {
+   "x": 100,
+   "y": 300,
+   "rotation": 0,
+   "isLocked": false,
+   "opacity": 1,
+   "meta": {},
+   "id": "shape:t-ellipse",
+   "type": "geo",
+   "props": {
+    "w": 200,
+    "h": 100,
+    "geo": "ellipse",
+    "dash": "draw",
+    "growY": 0,
+    "url": "",
+    "scale": 1,
+    "flipX": false,
+    "flipY": false,
+    "color": "black",
+    "labelColor": "black",
+    "fill": "none",
+    "size": "m",
+    "font": "draw",
+    "align": "middle",
+    "verticalAlign": "middle",
+    "richText": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph"
+      }
+     ]
+    }
+   },
+   "parentId": "page:page",
+   "index": "a6BaM",
+   "typeName": "shape"
+  },
+  {
+   "x": 100,
+   "y": 100,
+   "rotation": 0,
+   "isLocked": false,
+   "opacity": 1,
+   "meta": {},
+   "id": "shape:t-rect",
+   "type": "geo",
+   "props": {
+    "w": 300,
+    "h": 120,
+    "geo": "rectangle",
+    "dash": "draw",
+    "growY": 0,
+    "url": "",
+    "scale": 1,
+    "flipX": false,
+    "flipY": false,
+    "color": "black",
+    "labelColor": "black",
+    "fill": "none",
+    "size": "m",
+    "font": "draw",
+    "align": "middle",
+    "verticalAlign": "middle",
+    "richText": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "Box"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "parentId": "page:page",
+   "index": "a5Dc2",
+   "typeName": "shape"
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "rotation": 0,
+   "isLocked": false,
+   "opacity": 1,
+   "meta": {},
+   "id": "shape:t-arrow",
+   "type": "arrow",
+   "props": {
+    "kind": "arc",
+    "elbowMidPoint": 0.5,
+    "dash": "draw",
+    "size": "m",
+    "fill": "none",
+    "color": "black",
+    "labelColor": "black",
+    "bend": 0,
+    "start": {
+     "x": 0,
+     "y": 0
+    },
+    "end": {
+     "x": 100,
+     "y": 100
+    },
+    "arrowheadStart": "none",
+    "arrowheadEnd": "arrow",
+    "richText": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph"
+      }
+     ]
+    },
+    "labelPosition": 0.5,
+    "font": "draw",
+    "scale": 1
+   },
+   "parentId": "page:page",
+   "index": "a2rJVG",
+   "typeName": "shape"
+  },
+  {
+   "x": 600,
+   "y": 100,
+   "rotation": 0,
+   "isLocked": false,
+   "opacity": 1,
+   "meta": {},
+   "id": "shape:t-frame",
+   "type": "frame",
+   "props": {
+    "w": 400,
+    "h": 300,
+    "name": "Group",
+    "color": "black"
+   },
+   "parentId": "page:page",
+   "index": "a88zH",
+   "typeName": "shape"
+  },
+  {
+   "x": 100,
+   "y": 500,
+   "rotation": 0,
+   "isLocked": false,
+   "opacity": 1,
+   "meta": {},
+   "id": "shape:t-text",
+   "type": "text",
+   "props": {
+    "color": "black",
+    "size": "m",
+    "w": 8,
+    "font": "draw",
+    "textAlign": "start",
+    "autoSize": true,
+    "scale": 1,
+    "richText": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "Label"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "parentId": "page:page",
+   "index": "a7cuU",
+   "typeName": "shape"
+  },
+  {
+   "meta": {},
+   "id": "binding:hoGcYdEyh0MbRnZqhBXBj",
+   "type": "arrow",
+   "fromId": "shape:t-arrow",
+   "toId": "shape:note-1",
+   "props": {
+    "isPrecise": false,
+    "isExact": false,
+    "normalizedAnchor": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "snap": "none",
+    "terminal": "start"
+   },
+   "typeName": "binding"
+  },
+  {
+   "id": "asset:t-image",
+   "type": "image",
+   "typeName": "asset",
+   "props": {
+    "name": "shot.png",
+    "src": "data:image/png;base64,iVBORw0KGgo=",
+    "w": 120,
+    "h": 80,
+    "fileSize": 459,
+    "mimeType": "image/png",
+    "isAnimated": false
+   },
+   "meta": {}
+  },
+  {
+   "x": 4940,
+   "y": 4960,
+   "rotation": 0,
+   "isLocked": false,
+   "opacity": 1,
+   "meta": {},
+   "id": "shape:t-image",
+   "type": "image",
+   "props": {
+    "w": 120,
+    "h": 80,
+    "assetId": "asset:t-image",
+    "playing": true,
+    "url": "",
+    "crop": null,
+    "flipX": false,
+    "flipY": false,
+    "altText": ""
+   },
+   "parentId": "page:page",
+   "index": "a1wBz",
+   "typeName": "shape"
+  }
+ ]
+}

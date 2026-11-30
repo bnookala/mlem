@@ -1,0 +1,27 @@
+{
+ "_about": "Real answers from claude-haiku-5-5 to SPLIT_SYSTEM_PROMPT, captured 2026-11-08, plus one answer wrapped in a code fence the way models sometimes reply. sticky_note_and_task and note_to_self are real answers to the prompt once it asked for sticky notes too, captured 2026-11-11; the others predate that and have no sticky_notes.",
+ "three_tasks": {
+  "note": "Okay so I need to email Sarah the Q4 deck before Friday, um, and book a dentist appointment for next week, and also pick up the dry cleaning on Tuesday, no wait, Wednesday.",
+  "answer": "{\"tasks\": [{\"title\": \"Email Sarah the Q4 deck before Friday\", \"said\": \"I need to email Sarah the Q4 deck before Friday\", \"notes\": \"\"}, {\"title\": \"Book a dentist appointment for next week\", \"said\": \"book a dentist appointment for next week\", \"notes\": \"\"}, {\"title\": \"Pick up the dry cleaning on Wednesday\", \"said\": \"pick up the dry cleaning on Tuesday, no wait, Wednesday\", \"notes\": \"\"}]}"
+ },
+ "nothing_to_do": {
+  "note": "Testing, testing, one two three. Is this thing on? Okay, never mind.",
+  "answer": "{\"tasks\": []}"
+ },
+ "one_job": {
+  "note": "Plan the team offsite in Lisbon: find a venue for twelve people, get quotes from two caterers, and keep the whole thing under eight thousand euros.",
+  "answer": "{\"tasks\": [{\"title\": \"Find a venue in Lisbon for twelve people for the team offsite\", \"said\": \"find a venue for twelve people\", \"notes\": \"\"}, {\"title\": \"Get quotes from two caterers for the Lisbon offsite\", \"said\": \"get quotes from two caterers\", \"notes\": \"\"}, {\"title\": \"Keep the Lisbon offsite under eight thousand euros\", \"said\": \"keep the whole thing under eight thousand euros\", \"notes\": \"Budget covers the whole offsite, including venue and catering.\"}]}"
+ },
+ "fenced": {
+  "note": "Water the plants and   Call the bank about the card.",
+  "answer": "```json\n{\"tasks\": [{\"title\": \"Water the plants\", \"said\": \"water the plants\", \"notes\": \"\"}, {\"title\": \"Call the bank about the card\", \"said\": \"Call the bank about the card\", \"notes\": \"\"}, {\"title\": \"Pay rent\", \"said\": \"pay the rent\", \"notes\": \"\"}]}\n```"
+ },
+ "sticky_note_and_task": {
+  "note": "Sticky note: the gate code is 4412. Also remind me to call the plumber tomorrow about the leak.",
+  "answer": "{\"tasks\": [{\"title\": \"Call the plumber tomorrow about the leak\", \"said\": \"remind me to call the plumber tomorrow about the leak\", \"notes\": \"Tomorrow is 2026-11-12.\", \"list\": \"\"}], \"sticky_notes\": [{\"text\": \"The gate code is 4412\", \"said\": \"Sticky note: the gate code is 4412\"}]}"
+ },
+ "note_to_self": {
+  "note": "Note to self, the wifi password at the cabin is pinecone88",
+  "answer": "{\"tasks\": [], \"sticky_notes\": [{\"text\": \"The wifi password at the cabin is pinecone88\", \"said\": \"Note to self, the wifi password at the cabin is pinecone88\"}]}"
+ }
+}

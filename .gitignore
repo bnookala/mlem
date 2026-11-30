@@ -305,6 +305,9 @@ system/apps/screen/src/screen/static/
 system/apps/routines/src/routines_app/static/
 system/apps/style_guide/src/style_guide_app/static/
 system/apps/files/static/
+# mlem's tldraw board, built from system/apps/todo/frontend/.
+system/apps/todo/src/todo/static/board/
+system/apps/todo/src/todo/static/board-dev/
 system/apps/system_interface/frontend/media/*.ico
 system/apps/chat/frontend/media/*.ico
 system/apps/system_interface/frontend/src/assets/*.png

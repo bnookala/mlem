@@ -1,0 +1,37 @@
+name = "todo"
+display_name = "mlem"
+# What the app is for, in the person's terms: what an agent reads to decide whether this app
+# does what it needs. The app's API document (served at api_schema_path) carries it too.
+description = "mlem, your to-do list and sticky notes board: say tasks and notes out loud on your Mac; outside agents work through the tasks, asking you questions as they go, and add to and draw on the board."
+api_schema_path = "/api/schema"
+icon = "icon.svg"
+priority = "user"
+program = "todo"
+# The shell stops the app once no window shows it (a minute after the last one
+# closes) and starts it again on the next request; false keeps it running for
+# the life of the workspace. Set false if the app does work between requests
+# (a background thread, a poller, a subscription to an outside service, a job
+# that outlives the window): a stop loses that work. Periodic work (a refresh
+# every N minutes, a nightly sync) is a routine, not a loop in the service:
+# see the manage-routines skill.
+# false: outside agents and the voice helper on the owner's Mac drive this app's API (and its MCP
+# server) with no window open, and an MCP client does not wait out a stopped app's start.
+stop_when_no_windows = false
+
+# Wears the workspace's theme (docs/system/themeable-apps.md); the window menu's Theming turns it on and off.
+[theming]
+mode = "outside"
+
+# How update-app boots a throwaway preview of this app: on a free port, over a
+# scratch copy of its data (see .agents/skills/update-app/python/update_app_skill/preview_app.py).
+[preview]
+env = {TODO_PORT = "{port:main}", TODO_HOST = "{host}", TODO_DATA_DIR = "{copy:data}", TODO_TLDRAW_DEV = "1"}
+copies = {data = "data/.apps/todo"}
+
+[[references]]
+path = ".agents/skills/mlem-tasks"
+note = "Works the list as this workspace's agent through the HTTP API: /api/work, /api/tasks/<id> (title_as_given, notes, thread) and its claim/update/question/complete routes; waits on /api/tasks?after="
+
+[[references]]
+path = ".claude/agents/mlem-task-worker.md"
+note = "The Opus worker mlem-tasks launches for one complex task: reads /api/tasks/<id> (title_as_given with the notes), then updates, asks, and finishes it through the API"

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mlem</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/_static/workspace_theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>mlem</h1>
+    <button type="button" class="project-chip" id="project-chip" data-part="todo.control" title="Projects" aria-haspopup="dialog"></button>
+    <nav class="tabs" role="tablist" aria-label="What to show">
+      <button type="button" class="on" id="tab-tasks" data-part="todo.control" data-view="tasks" role="tab" aria-selected="true">Tasks</button>
+      <button type="button" id="tab-notes" data-part="todo.control" data-view="notes" role="tab" aria-selected="false">Stickies</button>
+      <button type="button" id="tab-whiteboard" data-part="todo.control" data-view="whiteboard" role="tab" aria-selected="false">Whiteboard</button>
+    </nav>
+    <button type="button" class="icon-btn graph-btn" id="open-graph" data-part="todo.control" aria-label="This project's dependency graph" title="Show how things in this project depend on each other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="6" height="5" rx="1.2"/><rect x="15.5" y="3.5" width="6" height="5" rx="1.2"/><rect x="9" y="15.5" width="6" height="5" rx="1.2"/><path d="M8.5 6h7"/><path d="M5.5 8.5v3.5a2 2 0 0 0 2 2H12v1.5"/><path d="M18.5 8.5v3.5a2 2 0 0 1-2 2H12"/></svg></button>
+    <button class="voice-status" id="voice-status" data-part="todo.control" title="Voice from your Mac"></button>
+    <span class="spacer"></span>
+    <div class="search" id="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" data-part="todo.control" type="search" placeholder="Search" aria-label="Search projects, tasks, lists, labels and sticky notes" autocomplete="off" maxlength="200" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+      <div class="search-results" id="search-results" role="listbox" aria-label="What was found" hidden></div>
+    </div>
+    <button type="button" class="icon-btn" id="open-settings" data-part="todo.control" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+  <form class="add-row" id="add-form">
+    <div class="kind" role="group" aria-label="What to add">
+      <button type="button" class="on" id="kind-task" data-part="todo.control" data-kind="task" aria-pressed="true">Task</button>
+      <button type="button" id="kind-list" data-part="todo.control" data-kind="list" aria-pressed="false">List</button>
+    </div>
+    <div class="add-field" id="add-field">
+      <input id="add-input" placeholder="Add a task, or &ldquo;add eggs to the shopping list&rdquo;" autocomplete="off" maxlength="500">
+      <span class="add-when" id="add-when" role="status" hidden></span>
+      <span class="add-in">in</span>
+      <button type="button" class="add-project" id="add-project" data-part="todo.control" aria-haspopup="menu" title="Which project to add to"></button>
+    </div>
+    <button class="btn primary" data-variant="primary" type="submit">Add</button>
+  </form>
+  <div class="banner" id="banner" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</header>
+
+<main class="main">
+  <section class="list" id="list" aria-label="Tasks"></section>
+  <div class="pane-divider" id="pane-divider" role="separator" aria-orientation="vertical" aria-controls="list"
+       aria-label="Width of the list" aria-valuemin="0" aria-valuemax="100" tabindex="0"
+       title="Drag to make the list wider or narrower. Double-click to put it back."></div>
+  <section class="detail" id="detail" aria-label="Task details"></section>
+</main>
+
+<section class="graph" id="graph" aria-label="Dependency graph">
+  <div class="graph-head">
+    <span class="graph-title" id="graph-title">How things depend on each other</span>
+    <span class="spacer"></span>
+    <div class="graph-direction" id="graph-direction" role="group" aria-label="Which way the graph runs">
+      <button type="button" data-part="todo.control" data-direction="down" aria-pressed="true" title="What comes first at the top">&darr; Top to bottom</button>
+      <button type="button" data-part="todo.control" data-direction="right" aria-pressed="false" title="What comes first on the left">&rarr; Left to right</button>
+    </div>
+    <button type="button" class="btn small" id="graph-unlinked" data-part="todo.control" aria-pressed="true" title="Leave out tasks, lists and items that block nothing and wait on nothing">Hide unlinked</button>
+    <button type="button" class="btn small" id="graph-done" data-part="todo.control" aria-pressed="true">Show done</button>
+    <button type="button" class="btn small" id="graph-key-toggle" data-part="todo.control" aria-pressed="true">Key</button>
+    <button type="button" class="btn small" id="graph-fit">Show all</button>
+    <button type="button" class="icon-btn" id="graph-link" data-part="todo.control" aria-label="Copy the link to this graph" title="Copy the link to this graph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+    <button type="button" class="btn" id="graph-close">Close</button>
+  </div>
+  <div class="graph-stage">
+    <div class="mlem-tldraw" id="graph-host"></div>
+    <div class="graph-loading" id="graph-loading" role="status" hidden>Opening the graph&hellip;</div>
+    <div class="graph-empty" id="graph-empty" role="status" hidden></div>
+    <aside class="graph-key" id="graph-key" aria-label="Key">
+      <button type="button" class="graph-key-close" id="graph-key-close" data-part="todo.control" aria-label="Hide the key" title="Hide the key">&times;</button>
+      <div class="key-row"><span class="key-item"><svg viewBox="0 0 16 16" class="key-symbol"><path d="M8 2a6 6 0 1 1 0 12A6 6 0 0 1 8 2z"/></svg>Task</span><span class="key-item"><svg viewBox="0 0 16 16" class="key-symbol"><path d="M3 3h10v10H3z"/></svg>List</span><span class="key-item"><svg viewBox="0 0 16 16" class="key-symbol"><path d="M8 1.5 14.5 8 8 14.5 1.5 8z"/></svg>List item</span></div>
+      <div class="key-row"><span class="key-item"><svg viewBox="0 0 28 10" class="key-line"><path d="M1 5h20" class="solid"/><path d="M27 5l-7-3.5v7z" class="solid-head"/></svg>Blocks</span><span class="key-item"><svg viewBox="0 0 28 10" class="key-line"><path d="M1 5h20" class="dashed"/><path d="M27 5l-7-3.5v7z" class="dashed-head"/></svg>Done</span></div>
+      <div class="key-row"><span class="key-item"><svg viewBox="0 0 28 10" class="key-line" data-note-color="yellow"><path d="M1 5h20" class="dotted"/><path d="M27 5l-7-3.5v7z" class="dotted-head"/></svg>On a list</span><span class="key-item"><svg viewBox="0 0 28 10" class="key-line"><path d="M1 5h20" class="loop"/><path d="M27 5l-7-3.5v7z" class="loop-head"/></svg>Circle</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="board" id="board" aria-label="Sticky notes">
+  <div class="board-world" id="board-world"></div>
+  <div class="board-empty" id="board-empty" hidden>No sticky notes yet. Add one, double-click the board, or say &ldquo;sticky note&rdquo; in a voice note.</div>
+  <div class="board-loading" id="board-loading">Opening the whiteboard&hellip;</div>
+  <div class="board-head" id="board-head" hidden>
+    <button type="button" class="btn" id="board-back">&larr; Back to the task</button>
+    <span class="board-title" id="board-title"></span>
+    <button type="button" class="icon-btn" id="board-settings" data-part="todo.control" aria-label="This board's settings" title="Settings for this task and its board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <div class="board-switch" id="board-switch" role="group" aria-label="Which board" hidden>
+      <button type="button" data-part="todo.control" data-board="stickies" aria-pressed="false" title="The sticky notes on their own">Stickies</button>
+      <button type="button" data-part="todo.control" data-board="whiteboard" aria-pressed="false" title="The sticky notes on a whiteboard, with drawings, arrows and pictures">Whiteboard</button>
+    </div>
+  </div>
+  <div class="note-palette" id="note-palette" role="group" aria-label="Note color"></div>
+  <div class="board-tools">
+    <button class="btn primary" data-variant="primary" id="note-add">Add note</button>
+    <span class="spacer"></span>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button type="button" id="zoom-out" data-part="todo.control" aria-label="Zoom out" title="Zoom out">&minus;</button>
+      <button type="button" id="zoom-level" data-part="todo.control" title="Back to 100%">100%</button>
+      <button type="button" id="zoom-in" data-part="todo.control" aria-label="Zoom in" title="Zoom in">+</button>
+    </div>
+  </div>
+</section>
+
+<div class="overlay" id="settings">
+  <div class="modal settings" role="dialog" aria-labelledby="settings-title">
+    <div class="settings-head">
+      <h2 id="settings-title">Settings</h2>
+      <button class="btn" id="close-settings">Close</button>
+    </div>
+    <div class="settings-layout">
+      <nav class="settings-nav" id="settings-nav" aria-label="Settings sections"></nav>
+      <section class="settings-section" id="settings-section"></section>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="projects">
+  <div class="modal projects" role="dialog" aria-labelledby="projects-title">
+    <div class="settings-head">
+      <h2 id="projects-title">Projects</h2>
+      <button class="btn" id="close-projects">Close</button>
+    </div>
+    <div class="projects-body" id="projects-body"></div>
+  </div>
+</div>
+
+<div class="overlay" id="appearance">
+  <div class="modal appearance" role="dialog" aria-labelledby="appearance-title">
+    <div class="settings-head">
+      <h2 id="appearance-title">Appearance</h2>
+      <button class="btn" id="close-appearance">Done</button>
+    </div>
+    <div class="appearance-body" id="appearance-body"></div>
+  </div>
+</div>
+
+<div class="overlay" id="note-original">
+  <div class="modal" role="dialog" aria-labelledby="note-original-title">
+    <h2 id="note-original-title">Before it was shortened</h2>
+    <p>Claude shortened this note so it fits on the board. This is what it said before.</p>
+    <div class="original-box" id="note-original-text"></div>
+    <div class="modal-foot">
+      <button class="btn" id="close-note-original">Close</button>
+      <button class="btn primary" data-variant="primary" id="restore-note">Put this back</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="voice-note">
+  <div class="modal" role="dialog" aria-labelledby="voice-note-title">
+    <h2 id="voice-note-title">Voice note</h2>
+    <div id="voice-note-body"></div>
+    <div class="modal-foot">
+      <button class="btn" id="close-voice-note">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

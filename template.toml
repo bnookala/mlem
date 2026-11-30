@@ -1,0 +1,107 @@
+# Machine-readable manifest for this template. The sibling
+# template.md holds the prose, the Requirements list, and the two
+# append-only history logs; this file is authoritative for everything
+# below. Both are generated together -- validate_template.py fails if
+# they disagree.
+format = "v2"
+
+[template]
+slug = "mlem"
+title = "mlem"
+description = "Your to-do list, sticky notes and whiteboard: say tasks out loud on your Mac, and hand them to agents who work through them and ask you questions as they go."
+thumbnail = "template.svg"
+version = "v1"
+
+# How this template is DERIVED from the workspace it came from. An
+# update re-runs this recipe rather than diffing two repos, which is what
+# keeps an exclusion excluded even though the thing still exists upstream.
+[recipe]
+include = ["system/apps/todo", "system/supervisord.conf.d/todo.conf", ".agents/skills/mlem-tasks", ".claude/agents/mlem-task-worker.md", "system/supervisord.conf.d/mlem_tasks_wake.conf", "system/routines/mlem-tasks.toml", "system/package.json", "system/package-lock.json", ".gitignore", "uv.lock"]
+data_include = []
+# Left out on purpose: etch (the owner's design-chat app, published on its own
+# later) with its program and skill, and all of the owner's data. mlem's etch
+# hooks stay in its code and hide themselves without etch.
+exclude = [
+    "system/apps/etch",
+    "system/supervisord.conf.d/etch.conf",
+    ".agents/skills/etch-design",
+    "data/",
+]
+modification_rules = [
+    "In system/supervisord.conf.d/todo.conf, remove the environment line that turns on tldraw's development build (and its comment), and put in its place a comment saying the whiteboard stays off (mlem's own Stickies board still works) until the adopter saves a tldraw licence key in DATA_DIR/tldraw_license_key or adds that environment line, and that tldraw's licence (README) limits its development build to development.",
+    "In system/package.json, keep only the published apps' frontends in \"workspaces\": drop \"apps/etch/frontend\" and keep \"apps/todo/frontend\".",
+    "Regenerate system/package-lock.json to match the edited system/package.json (npm install --package-lock-only --ignore-scripts in system/), so npm ci accepts it; it must not name apps/etch/frontend.",
+]
+
+# Everything an adopter must deal with before this is really theirs.
+# One list -- but each entry's KIND says how it is handled, because the
+# two are handled at different times by different mechanisms:
+#
+#   permission / secret / llm = ACTIVATION. The adopting agent acts on
+#   these FIRST and BY ITSELF, initiating each latchkey permission
+#   request and each secret request before asking the user anything.
+#   Every one of them must have a matching requires_ line in template.md
+#   and vice versa -- the validator checks that, because an adopter once
+#   never got prompted for a permission the app needed.
+#
+#   The [[requirements.secret]] entries below were AGGREGATED from the
+#   included apps' app.toml [[secrets]] and skills' SKILL.md secrets:
+#   declarations, plus every data/.secrets/<file>.env the included
+#   mcp-servers.json and supervisord programs run under. Fix a wrong one
+#   at its declaration, not here.
+#
+#   adaptation = worked through INTERACTIVELY with the user afterwards.
+#   Prose on both sides, so it is not cross-checked.
+#
+[requirements]
+
+[[requirements.permission]]
+scope = "google-calendar-api"
+permission = "google-calendar-read-calendar-list"
+note = "Only for the optional Google Calendar sync (off until the owner turns it on in Settings > Calendar): finds the \"mlem\" calendar mlem made"
+
+[[requirements.permission]]
+scope = "google-calendar-api"
+permission = "google-calendar-write-calendars"
+note = "Only for the optional Google Calendar sync: makes mlem's own calendar, \"mlem\""
+
+[[requirements.permission]]
+scope = "google-calendar-api"
+permission = "google-calendar-write-events"
+note = "Only for the optional Google Calendar sync: writes, moves and removes one event per task with a time of day"
+
+[requirements.llm]
+method = "keyless"
+note = "claude -p on the owner's Claude subscription (src/todo/claude_p.py, the use-ai-integration script) splits voice notes, shortens titles and notes, labels tasks and decides who a list is for (mostly Haiku); the background helper's routine runs chats on Sonnet 5.5 and Opus 5.5. Needs a signed-in Claude account; an adopter on the keyed path switches claude_p.py per use-ai-integration."
+
+[[requirements.adaptation]]
+summary = "tldraw's whiteboard is off in the published copy (mlem's own Stickies board runs; the Whiteboard tab is hidden)"
+resolution = "Ask the owner whether they want it: save a tldraw licence key (from tldraw.dev) in data/.apps/todo/tldraw_license_key, or add environment=TODO_TLDRAW_DEV=\"1\" to system/supervisord.conf.d/todo.conf (development use only under tldraw's licence), then restart mlem; or leave it off"
+
+[[requirements.adaptation]]
+summary = "Phone alerts are off and have no settings screen"
+resolution = "If the owner wants them: they install the ntfy app and subscribe to a topic name nobody could guess; write {\"server\": \"https://ntfy.sh\", \"topic\": \"<that name>\"} to data/.apps/todo/ntfy.json (read on every alert). Anyone who knows a public topic can read it"
+
+[[requirements.adaptation]]
+summary = "Voice from the Mac and the Mac app need mlem's Mac folder put on the owner's Mac"
+resolution = "Optional. With workspace sharing on and an Apple Silicon Mac on macOS 14+, copy system/apps/todo/mlem/ to ~/mlem on the Mac (file-sharing skill) with settings.json made from settings.example.json (todo_origin: mlem's share address; auth_origin: the workspace's sign-in address); the owner then pastes the setup command from Settings > Voice from your Mac into Apple's Terminal. The Mac app needs Xcode's command line tools and a code from Settings > mlem for Mac. Copy the folder again to update the helper. Tested on one Mac only"
+
+[[requirements.adaptation]]
+summary = "Outside agents (MCP) need workspace sharing on"
+resolution = "Turn sharing on before creating a key in Settings > Agents"
+
+[[requirements.adaptation]]
+summary = "etch, the owner's design-chat app, is not included"
+resolution = "Nothing to do: mlem's etch hooks hide themselves when the workspace has no etch"
+
+# What the included code needs INSTALLED. apt takes bare names: versions
+# are a function of the apt snapshot timestamp, so replaying names at the
+# adopter's timestamp yields versions consistent with the rest of their
+# environment. The other sources are not snapshot-pinned, so for them the
+# recorded version IS the pin (name = version).
+#
+# Nothing beyond the stock workspace: the board's npm packages come with
+# system/package-lock.json, the app's Python packages with its own uv.lock.
+[environment]
+apt = []
+env_d_units = []

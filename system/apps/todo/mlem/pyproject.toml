@@ -1,0 +1,26 @@
+# mlem's voice helper for the Mac. Not part of the app's own package: install.sh sets it up on the Mac.
+[project]
+name = "mlem"
+version = "1"
+description = "Say your to-dos on your Mac; they land on your list in Imbue Studio."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "certifi",
+    "huggingface-hub",
+    "mlx-whisper>=0.4.3",
+    "numpy",
+    "pyobjc-framework-Cocoa",
+    "quickmachotkey>=2025.7.28",
+    "rumps>=0.4.0",
+    "sounddevice>=0.5",
+]
+
+[tool.uv]
+package = false
+# mlem runs only on Apple Silicon Macs, so only that platform's parts are resolved.
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+# mlx-whisper lists torch, which only its weight-conversion script imports; leaving it out saves a large download.
+override-dependencies = ["torch; sys_platform == 'never'"]
+
+[tool.ruff]
+line-length = 119

@@ -1,0 +1,22 @@
+[project]
+name = "mlem-tasks-skill"
+version = "0.1.0"
+description = "Works the owner's mlem to-do list as an outside agent: the free check behind the mlem-tasks routine, the watcher that starts it on news, and the API helper"
+requires-python = ">=3.12"
+dependencies = [
+    # The free check wakes the routine's chat, and the watcher reads and starts the routine, through it.
+    "routines",
+    # The free check sets up logging for the wake the way the routines command does.
+    "imbue-common",
+]
+
+[project.scripts]
+# The supervisord program mlem_tasks_wake.
+mlem-tasks-wake = "mlem_tasks_skill.wake_on_change:cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mlem_tasks_skill"]
